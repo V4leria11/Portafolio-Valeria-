@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="obsidian-rose">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Portafolio — Animación 3D | Render | Cinematics</title>
+  <meta name="description" content="Portafolio profesional de animación 3D, renders de producto, archviz y cinemáticas. Showreel, servicios y trabajos destacados." />
+
+  <!-- SEO/social (opcional, actualiza tu dominio/imagen y deja 1 sola vez que publiques) -->
+  <link rel="canonical" href="https://tu-dominio.com/" />
+  <meta property="og:title" content="Valeria — Animación 3D & Renders de estudio" />
+  <meta property="og:description" content="Showreel, trabajos y servicios: producto, archviz y cinemáticas." />
+  <meta property="og:image" content="https://tu-dominio.com/og-image.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts optimizado -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN (rápido para prototipo) -->
+  <script>
+    window.tailwind = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Evitar FOUC del tema: aplicarlo antes de cargar CSS -->
+  <script>
+    (function(){
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="icon" href="https://picsum.photos/64" />
+</head>
+<body class="bg-[color:var(--bg)] text-[color:var(--text)] font-sans antialiased selection:bg-[color:var(--brand)] selection:text-[color:var(--bg)]">
+
+  <!-- ====== SPRITE DEFS COMPARTIDO (UNA SOLA VEZ) ====== -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%"  stop-color="var(--brand)"/>
+        <stop offset="100%" stop-color="var(--brand-2)"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- =================================================== -->
+
+  <!-- ===== PRELOADER (overlay con barrita) ===== -->
+  <div id="siteLoader" class="fixed inset-0 z-[9999] flex items-center justify-center bg-[color:var(--bg)]">
+    <div class="w-[min(90vw,560px)] px-6">
+      <div class="flex items-center gap-3 mb-5">
+        <!-- Logo del loader (sin defs internos) -->
+        <svg class="brandmark brandmark--grad brandmark--sm" viewBox="0 0 48 48" width="36" height="36" aria-label="Marca">
+          <polygon points="24,4 42,14 42,34 24,44 6,34 6,14"
+                   fill="none" stroke="url(#brandGrad)" stroke-width="3"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   vector-effect="non-scaling-stroke"/>
+          <path d="M12 18 L24 10 L36 18 L24 26 L24 38" fill="none"
+                stroke="url(#brandGrad)" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"/>
+        </svg>
+        <p class="text-sm text-[color:var(--muted)]">Cargando portafolio…</p>
+      </div>
+      <div class="h-2 rounded-full overflow-hidden bg-[color:var(--surface-2)] ring-1 ring-white/10">
+        <div id="loaderBar" class="h-full w-full rounded-full"></div>
+      </div>
+      <div id="loaderPct" class="mt-2 text-right text-xs text-[color:var(--muted)]">0%</div>
+    </div>
+  </div>
+  <!-- ========================================= -->
+
+  <!-- HERO con video de fondo -->
+  <header id="home" class="relative min-h-screen overflow-hidden">
+    <!-- Video de fondo (mejorado con attributes UX) -->
+    <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover"
+           autoplay muted loop playsinline
+           controlslist="nodownload noremoteplayback noplaybackrate"
+           disablepictureinpicture
+           poster="https://picsum.photos/id/1011/1600/900">
+      <source src="assets/video/herovideo.mov" type="video/mp4">
+    </video>
+
+    <!-- Overlays: degradado + grano -->
+    <div class="absolute inset-0 hero-gradient pointer-events-none"></div>
+    <div class="absolute inset-0 grain pointer-events-none mix-blend-overlay opacity-[var(--grain-opacity)]"></div>
+
+    <!-- NAV -->
+    <nav class="relative z-20">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 group">
+          <!-- Logo del nav (mismo gradiente compartido) -->
+          <svg class="brandmark brandmark--grad" viewBox="0 0 48 48" width="36" height="36" aria-label="Marca">
+            <polygon points="24,4 42,14 42,34 24,44 6,34 6,14"
+                     fill="none" stroke="url(#brandGrad)" stroke-width="3"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     vector-effect="non-scaling-stroke"/>
+            <path d="M12 18 L24 10 L36 18 L24 26 L24 38" fill="none"
+                  stroke="url(#brandGrad)" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="font-extrabold tracking-wide text-lg group-hover:opacity-90 transition">
+            3D&nbsp;Portafolio Valeria
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm">
+          <a href="#work" class="nav-link">Trabajos</a>
+          <a href="#services" class="nav-link">Aptitudes</a>
+          <a href="#about" class="nav-link">Sobre mí</a>
+          <a href="#reel" class="nav-link">Demoreel</a>
+          <a href="#contact" class="btn btn--ghost">Contacto</a>
+
+          <!-- Switcher de Tema -->
+          <div class="theme-switch hidden md:flex items-center" role="group" aria-label="Tema de color">
+            <button class="theme-pill" data-theme="obsidian-rose" aria-pressed="true">
+              <span class="swatch swatch--rose"></span><span class="sr-only">Obsidian Rose</span>
+            </button>
+            <button class="theme-pill" data-theme="amber-film" aria-pressed="false">
+              <span class="swatch swatch--amber"></span><span class="sr-only">Amber Film</span>
+            </button>
+            <button class="theme-pill" data-theme="glacier-cyan" aria-pressed="false">
+              <span class="swatch swatch--cyan"></span><span class="sr-only">Glacier Cyan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menú móvil simple (con ARIA) -->
+        <button id="mobileMenuBtn" aria-controls="mobileMenu" aria-expanded="false"
+                class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[color:var(--surface)]/70 backdrop-blur ring-1 ring-[color:var(--ring)]/20">
+          <span class="text-sm">Menú</span>
+          <svg width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer móvil -->
+      <div id="mobileMenu" aria-hidden="true" class="md:hidden menu-panel border-t border-white/10 bg-[color:var(--bg)]/90 backdrop-blur">
+        <div class="px-6 py-4 flex flex-col gap-3">
+          <a href="#work" class="nav-link">Trabajos</a>
+          <a href="#services" class="nav-link">Aptitudes</a>
+          <a href="#about" class="nav-link">Sobre mí</a>
+          <a href="#reel" class="nav-link">Demoreel</a>
+          <a href="#contact" class="btn btn--ghost w-max">Contacto</a>
+          <div class="pt-2">
+            <div class="theme-switch w-full flex items-center gap-2" role="group" aria-label="Tema de color">
+              <button class="theme-pill flex-1" data-theme="obsidian-rose" aria-pressed="true">
+                <span class="swatch swatch--rose"></span><span class="pill-label">Obsidian</span>
+              </button>
+              <button class="theme-pill flex-1" data-theme="amber-film" aria-pressed="false">
+                <span class="swatch swatch--amber"></span><span class="pill-label">Amber</span>
+              </button>
+              <button class="theme-pill flex-1" data-theme="glacier-cyan" aria-pressed="false">
+                <span class="swatch swatch--cyan"></span><span class="pill-label">Cyan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Copy del HERO -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-24 md:pt-40 pb-24">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+          Animación y Modelado<span class="gradient-text">3D</span>
+        </h1>
+        <p class="mt-5 text-base md:text-lg text-[color:var(--muted)]">
+          Modelado, animación, iluminación, shading, rigging, motion capture, edición.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#reel" class="btn btn--primary">Ver Demoreel</a>
+          <a href="#work" class="btn btn--secondary">Ver Trabajos</a>
+          <button id="videoSoundBtn" class="btn btn--ghost" title="Activar/Desactivar sonido del fondo">Sonido: OFF</button>
+          <button id="videoPauseBtn" class="btn btn--ghost" title="Pausar/Reanudar video">Pausar fondo</button>
+        </div>
+
+        <!-- Badges de confianza -->
+        <div class="mt-10 flex flex-wrap items-center gap-5 text-xs text-[color:var(--muted)]">
+          <span class="badge">Entrega de archivos listos para producción</span>
+          <span class="badge">Renders fotorealistas</span>
+          <span class="badge">Pipeline optimizado</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Trabajos Destacados -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Trabajos Destacados</h2>
+          <p class="section-subtitle">Proyectos destacados</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- CARD 1 -->
+          <article class="card reveal">
+            <div class="card-media">
+              <video class="thumb-video" muted playsinline preload="none"
+                     poster="assets/img/Princess.jpg"
+                     data-src="assets/video/Personaje.mov"></video>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">"Princess Modeling”</h3>
+              <p class="card-text">Personaje original — modelado y rig completo, listo para animar.</p>
+              <div class="card-tags">
+                <span>Rigging</span><span>Modeling</span><span>Texture</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="card reveal">
+            <div class="card-media">
+              <video class="thumb-video" muted playsinline preload="none"
+                     poster="assets/img/freefire.png"
+                     data-src="assets/video/herovideo.mov"></video>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">"Stand Freefire x Squid Game"</h3>
+              <p class="card-text">Trabajo para FUSE: conceptualización y render de un stand inmersivo para activación conjunta de Netflix x Free Fire.</p>
+              <div class="card-tags">
+                <span>Animation</span><span>Modeling</span><span>Texture</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="card reveal">
+            <div class="card-media">
+              <video class="thumb-video" muted playsinline preload="none"
+                     poster="assets/img/gp.png"
+                     data-src="assets/video/gp.mp4"></video>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">"Animación de personaje para campaña”</h3>
+              <p class="card-text">Desarrollo de animaciones del personaje para activación de FUSE con GP.</p>
+              <div class="card-tags">
+                <span>FX</span><span>Animation</span><span>Modeling</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Aptitudes</h2>
+          <p class="section-subtitle">Producción y Animación.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div class="service reveal">
+            <img src="https://unpkg.com/lucide-static/icons/anvil.svg" class="icon" width="34" height="34" loading="lazy" alt="Icono modelado 3D">
+            <h3>Modelado 3D</h3>
+            <p>Modelado de props, personajes, escenarios y productos con PBR, UVs optimizados y flujo limpio.</p>
+          </div>
+          <div class="service reveal">
+            <img src="https://unpkg.com/lucide-static/icons/camera.svg" class="icon" width="34" height="34" loading="lazy" alt="Icono render de producto">
+            <h3>Animación 3D</h3>
+            <p>Rigging y animación de personajes y cámaras con principios cinematograficos.</p>
+          </div>
+          <div class="service reveal">
+            <img src="https://unpkg.com/lucide-static/icons/building-2.svg" class="icon" width="34" height="34" loading="lazy" alt="Icono archviz">
+            <h3>Artista Multimedia</h3>
+            <p>Contenido multimedia end-to-end: concepto, visual, sonido y salida para social/web.</p>
+          </div>
+          <div class="service reveal">
+            <img src="https://unpkg.com/lucide-static/icons/clapperboard.svg" class="icon" width="34" height="34" loading="lazy" alt="Icono animación y composición">
+            <h3>Edición de Video</h3>
+            <p>Edición profesional: narrativa sólida, color/audio afinados y gráficos integrados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+        <div class="md:col-span-3 reveal">
+          <h2 class="section-title">Sobre mí</h2>
+          <p class="text-[color:var(--muted)] mt-3">
+            Soy Valeria Romero. <strong>Profesional junior</strong> Animadora y Artista Multimedia, recien egresada de la Universidad del
+            Valle de Puebla. Combino modelado y animación 3D, edición de fotografía y video, para construir contenidos 
+            claros, consistentes y listos para publicación. Me caracteriza el orden, la atención al detalle y el trabajo orientado a resultados.
+          </p>
+          <div class="mt-6 flex gap-3">
+            <a href="#contact" class="btn btn--primary">Hablemos</a>
+            <a href="assets/docs/CVValeria.pdf" class="btn btn--secondary">Descargar CV</a>
+          </div>
+        </div>
+        <div class="md:col-span-2 reveal">
+          <div class="about-card">
+            <img src="assets/img/yo.jpeg" loading="lazy" decoding="async" alt="Foto/Avatar" class="about-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REEL -->
+    <section id="reel" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Demoreel</h2>
+          <p class="section-subtitle">Resumen de proyectos y estilo visual</p>
+        </div>
+
+        <div class="reel-wrapper reveal">
+          <video controls preload="metadata"
+                 poster="assets/img/ajedrez.jpg"
+                 class="w-full h-auto rounded-2xl ring-1 ring-white/10"
+                 controlslist="nodownload noplaybackrate"
+                 disablepictureinpicture>
+            <source src="assets/video/Demo.mov" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+   <!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">¿Interesado en mi trabajo? ¡Contáctame!</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <form id="contactForm" class="contact-form reveal">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="text" name="name" placeholder="Nombre" class="input" autocomplete="name" required>
+          <input type="email" name="email" placeholder="Email" class="input" autocomplete="email" required>
+        </div>
+        <input type="text" name="subject" placeholder="Asunto / Proyecto" class="input mt-4" autocomplete="organization-title">
+        <textarea rows="5" name="message" placeholder="Mensaje" class="input mt-4" required></textarea>
+        <button class="btn btn--primary mt-4" type="submit">Enviar</button>
+      </form>
+
+      <div class="reveal flex flex-col gap-4">
+        <a class="link" href="mailto:valeriaromeropalacios11@gmail.com">valeriaromeropalacios11@gmail.com</a>
+        <a class="link" href="https://www.artstation.com/v4lery_art" target="_blank" rel="noopener noreferrer">ArtStation</a>
+        <a class="link" href="https://www.fiverr.com/sellers/v4leryart/edit" target="_blank" rel="noopener noreferrer">Fiverr</a>
+        <a class="link" href="https://www.instagram.com/v4lery.art?igsh=MTRxZXVtMWkwb3Yzbw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="link" href="https://www.linkedin.com/in/valeria-romero-231a14324" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const to = 'valeriaromeropalacios11@gmail.com'; // destino
+    const name = this.name.value.trim();
+    const email = this.email.value.trim();
+    const subject = (this.subject.value || 'Contacto desde portafolio').trim();
+    const message = (this.message.value || '').trim();
+
+    // Cuerpo del correo (lo que aparecerá en el “body”)
+    const body = [
+      `Nombre: ${name}`,
+      `Email: ${email}`,
+      '',
+      message
+    ].join('\n');
+
+    // Arma el mailto (¡siempre encodeURIComponent!)
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Abre el cliente de correo
+    window.location.href = href;
+  });
+</script>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-10 text-center text-sm text-[color:var(--muted)]">
+    © <span id="year"></span> 3D Portfolio — Todos los derechos reservados.
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
